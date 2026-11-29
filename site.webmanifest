@@ -1,12 +1,12 @@
 {
-  "short_name": "Little Grove",
-  "name": "Little Grove Dental",
+  "short_name": "Mollaris",
+  "name": "Mollaris Dental",
   "icons": [{
-    "src": "icon.svg",
+    "src": "icon.svg?v=2",
     "type": "image/svg+xml",
     "sizes": "any"
   }],
   "start_url": "/?utm_source=homescreen",
-  "background_color": "#f7f8f2",
-  "theme_color": "#f7f8f2"
+  "background_color": "#caf0f8",
+  "theme_color": "#caf0f8"
 }

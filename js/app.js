@@ -32,75 +32,27 @@ if (menuToggle && primaryNav) {
   });
 }
 
-const audienceDialog = document.querySelector('#audience-dialog');
-const profileChangeButton = document.querySelector('.profile-change');
 const heroImage = document.querySelector('#hero-image');
 
-if (
-  audienceDialog instanceof HTMLDialogElement &&
-  profileChangeButton instanceof HTMLButtonElement &&
-  heroImage instanceof HTMLImageElement
-) {
-  const audienceChoices = audienceDialog.querySelectorAll('[data-audience]');
-  const storageKey = 'little-grove-audience';
+if (heroImage instanceof HTMLImageElement) {
+  const carouselSlides = [
+    { src: 'img/Imagine%20adult.avif', alt: 'Un zâmbet adult, îngrijit cu atenție', isLogo: false },
+    { src: 'img/Imagine%20copil.jpeg', alt: 'Un copil fericit în timpul unei vizite la dentist', isLogo: false },
+    { src: 'img/molaris%20logo.jpg', alt: 'Logo Mollaris Dental Clinic', isLogo: true }
+  ];
+  let carouselIndex = 0;
+ 
+  window.setInterval(() => {
+    carouselIndex = (carouselIndex + 1) % carouselSlides.length;
+    heroImage.classList.add('is-changing');
 
-  const setAudience = (audience) => {
-    document.body.dataset.audience = audience;
-    heroImage.src = audience === 'child' ? 'img/Imagine%20copil.jpeg' : 'img/Imagine%20adult.avif';
-    heroImage.alt = audience === 'child'
-      ? 'Un copil fericit în timpul unei vizite la dentist'
-      : 'Un zâmbet adult, îngrijit cu atenție';
-  };
-
-  const openAudienceDialog = () => {
-    if (!audienceDialog.open) {
-      audienceDialog.showModal();
-    }
-  };
-
-  let savedAudience = null;
-
-  try {
-    const storedAudience = window.localStorage.getItem(storageKey);
-
-    if (storedAudience === 'child' || storedAudience === 'adult') {
-      savedAudience = storedAudience;
-    }
-  } catch (error) {
-    console.warn('Preferința pentru profil nu a putut fi citită din acest browser.', error);
-  }
-
-  if (savedAudience) {
-    setAudience(savedAudience);
-  } else {
-    openAudienceDialog();
-  }
-
-  audienceChoices.forEach((choice) => {
-    choice.addEventListener('click', () => {
-      const audience = choice.getAttribute('data-audience');
-
-      if (audience !== 'child' && audience !== 'adult') {
-        return;
-      }
-
-      setAudience(audience);
-
-      try {
-        window.localStorage.setItem(storageKey, audience);
-      } catch (error) {
-        console.warn('Preferința a fost aplicată, dar nu a putut fi salvată în acest browser.', error);
-      }
-
-      audienceDialog.close();
-    });
-  });
-
-  audienceDialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-  });
-
-  profileChangeButton.addEventListener('click', openAudienceDialog);
+    window.setTimeout(() => {
+      heroImage.src = carouselSlides[carouselIndex].src;
+      heroImage.alt = carouselSlides[carouselIndex].alt;
+      heroImage.classList.toggle('is-logo', carouselSlides[carouselIndex].isLogo);
+      heroImage.classList.remove('is-changing');
+    }, 180);
+  }, 4000);
 }
 
 const currentYear = document.querySelector('#current-year');
